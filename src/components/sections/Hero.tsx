@@ -22,21 +22,20 @@ export function Hero() {
           </div>
         </div>
 
-        <aside className="card reveal p-6 md:p-8">
-          <p className="eyebrow">Χωρητικότητα</p>
-          <p className="display mt-4 text-6xl text-cream md:text-7xl">8–10</p>
-          <p className="mt-3 text-lg text-cream">μέλη ανά ώρα</p>
-          <p className="mt-4 text-sm leading-7 text-muted">
-            Μικρή ομάδα, προσωπική καθοδήγηση και μηδενικός συνωστισμός σε κάθε
-            συνεδρία.
-          </p>
-          <div className="mt-8 grid grid-cols-5 gap-2" aria-hidden="true">
-            {Array.from({ length: 10 }, (_, index) => (
-              <span
-                key={index}
-                className={`h-10 border ${index < 8 ? "border-copper bg-[color:rgb(184_115_51_/_0.16)]" : "border-[color:var(--hairline)]"}`}
-              />
-            ))}
+        <aside className="reveal border border-[color:var(--hairline)] bg-charcoal-deep">
+          <div className="border-l border-copper px-8 py-10 md:px-11 md:py-14">
+            <p className="eyebrow">Χωρητικότητα</p>
+            <p className="display mt-8 text-7xl leading-none text-cream md:text-8xl">
+              8–10
+            </p>
+            <p className="mt-5 text-xl font-medium tracking-wide text-cream">
+              μέλη ανά ώρα
+            </p>
+            <div className="mt-8 h-px w-14 bg-copper" aria-hidden="true" />
+            <p className="mt-6 max-w-xs text-sm leading-7 text-muted">
+              Μικρή ομάδα, προσωπική καθοδήγηση και μηδενικός συνωστισμός σε κάθε
+              συνεδρία.
+            </p>
           </div>
         </aside>
       </div>

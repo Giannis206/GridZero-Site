@@ -21,11 +21,36 @@ export const GYM_BOOKING_URL =
 export const CAPACITY_LABEL = "8–10 μέλη ανά ώρα";
 
 export const NAV_LINKS = [
-  { href: "#proponisi", label: "Προπόνηση" },
-  { href: "#filosofia", label: "Φιλοσοφία" },
-  { href: "#programma", label: "Πρόγραμμα" },
-  { href: "#proponites", label: "Προπονητές" },
-  { href: "#kratisi", label: "Κράτηση" },
+  {
+    href: "#proponisi",
+    label: "Προπόνηση",
+    preview: "Λειτουργική προπόνηση ως ενιαίο σύστημα",
+    sectionIds: ["proponisi"],
+  },
+  {
+    href: "#filosofia",
+    label: "Φιλοσοφία",
+    preview: "Το πλεονέκτημα των 8–10 ατόμων, κοινότητα & ασφάλεια",
+    sectionIds: ["filosofia", "koinotita", "asfaleia"],
+  },
+  {
+    href: "#programma",
+    label: "Πρόγραμμα",
+    preview: "Ωράριο Δευ–Σάβ & διαθέσιμες ώρες",
+    sectionIds: ["programma"],
+  },
+  {
+    href: "#proponites",
+    label: "Προπονητές",
+    preview: "Η ομάδα προπονητών του Grid Zero",
+    sectionIds: ["proponites"],
+  },
+  {
+    href: "#epikoinonia",
+    label: "Επικοινωνία",
+    preview: "Κράτηση ραντεβού & στοιχεία στούντιο",
+    sectionIds: ["epikoinonia"],
+  },
 ] as const;
 
 export const HOURS = [
