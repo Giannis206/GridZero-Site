@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@import "@fontsource/manrope/latin-400.css";
+@import "@fontsource/manrope/latin-500.css";
+@import "@fontsource/manrope/latin-600.css";
+@import "@fontsource/manrope/latin-700.css";
+@import "@fontsource/manrope/latin-800.css";
+@import "@fontsource/manrope/greek-400.css";
+@import "@fontsource/manrope/greek-500.css";
+@import "@fontsource/manrope/greek-600.css";
+@import "@fontsource/manrope/greek-700.css";
+@import "@fontsource/manrope/greek-800.css";
+@import "@fontsource/manrope/latin-ext-400.css";
+@import "@fontsource/manrope/latin-ext-500.css";
+@import "@fontsource/manrope/latin-ext-600.css";
+@import "@fontsource/manrope/latin-ext-700.css";
+
+@theme {
+  --color-charcoal: #1a1a1a;
+  --color-charcoal-deep: #141414;
+  --color-charcoal-raised: #22211f;
+  --color-cream: #f5f0e8;
+  --color-copper: #b87333;
+  --color-copper-hover: #c4843f;
+  --color-muted: #8a8578;
+  --font-sans: "Manrope", "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #1a1a1a;
+  --bg-deep: #141414;
+  --bg-raised: #22211f;
+  --cream: #f5f0e8;
+  --copper: #b87333;
+  --copper-hover: #c4843f;
+  --muted: #8a8578;
+  --hairline: color-mix(in srgb, #8a8578 42%, transparent);
+  --header-h: 4.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100svh;
+  background: var(--bg);
+}
+
+::selection {
+  background: var(--copper);
+  color: #141414;
+}
+
+:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 80;
+  background: var(--copper);
+  color: #141414;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, #8a8578 14%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, #8a8578 14%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hairline {
+  border-color: var(--hairline);
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-h) + 0.75rem);
+}
+
+.section-pad {
+  padding: 5.5rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding: 7.5rem 2rem;
+  }
+}
+
+.wrap {
+  width: min(1120px, 100%);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  color: var(--copper);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.display {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: var(--cream);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.35rem;
+    border: 1px solid var(--copper);
+    background: var(--copper);
+    color: #141414;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--copper-hover);
+    border-color: var(--copper-hover);
+  }
+
+  .btn-primary:active {
+    transform: translateY(1px);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.8rem 1.2rem;
+    border: 1px solid var(--hairline);
+    background: transparent;
+    color: var(--cream);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--copper);
+    color: var(--cream);
+  }
+}
+
+.card {
+  background: var(--bg-deep);
+  border: 1px solid var(--hairline);
+}
+
+.reveal {
+  animation: rise 700ms ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.skeleton-bar {
+  background: linear-gradient(
+    90deg,
+    #141414 0%,
+    #22211f 45%,
+    #141414 90%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .skeleton-bar,
+  .btn-primary,
+  .btn-ghost {
+    animation: none;
+    transition: none;
+  }
+}
